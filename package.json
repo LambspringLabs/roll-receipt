@@ -1,0 +1,21 @@
+{
+  "name": "lambspring-roll-receipt",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic US Treasury bill rollover receipt calculator with exact BigInt fixed-decimal arithmetic",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "verify:fixtures": "node scripts/verify-fixtures.mjs",
+    "snapshot": "node scripts/snapshot.mjs",
+    "build:site": "node scripts/stage-site.mjs",
+    "test:browser": "node tests/browser/run-browser-tests.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "playwright": "^1.58.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

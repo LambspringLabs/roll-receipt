@@ -1,0 +1,15 @@
+{
+  "fixture_id": "negative_custom_price_invalid",
+  "description": "Custom secondary-market purchase price at or above 100.000000 must refuse with CUSTOM_PRICE_INVALID",
+  "snapshot_mode": "committed",
+  "input": {
+    "cusip": "912797TC1",
+    "issue_date": "2026-06-25",
+    "face_cents": "1000000",
+    "custom_old_price_per100": "100.000000"
+  },
+  "expected": {
+    "ok": false,
+    "refusal_code": "CUSTOM_PRICE_INVALID"
+  }
+}

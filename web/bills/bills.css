@@ -1,0 +1,1151 @@
+/*
+ * Page styles for Treasury Bill Roll Receipt (/bills/).
+ * Externalized for strict Content-Security-Policy (style-src 'self') compliance.
+ * Works both standalone (body.bills-page) and embedded inside an outer host page (body.lab-page.bills-page).
+ */
+
+body.bills-page:not(.lab-page) {
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  color: var(--ink-950);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.bills-page *,
+body.bills-page *::before,
+body.bills-page *::after {
+  box-sizing: border-box;
+}
+
+body.bills-page .skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--green-cta);
+  color: var(--green-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body.bills-page .skip-link:focus {
+  left: 12px;
+}
+
+body.bills-page.embed-mode .site-header,
+body.bills-page.embed-mode .mobile-nav-layer,
+body.bills-page.embed-mode .site-footer {
+  display: none !important;
+}
+
+/* Standalone header/footer chrome (inactive inside an outer host lab-page) */
+body.bills-page:not(.lab-page) .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: rgba(10, 10, 14, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+body.bills-page:not(.lab-page) .site-header::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--lavender));
+}
+
+body.bills-page:not(.lab-page) .header-row {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+body.bills-page:not(.lab-page) .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink-950);
+}
+
+body.bills-page:not(.lab-page) .brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--green);
+  background: var(--lavender-bg);
+  color: var(--lavender-soft);
+  display: inline-grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+body.bills-page:not(.lab-page) .brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+body.bills-page:not(.lab-page) .brand-wordmark strong {
+  font-size: 15px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-950);
+}
+
+body.bills-page:not(.lab-page) .brand-wordmark small {
+  margin-top: 3px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lavender);
+}
+
+body.bills-page:not(.lab-page) .site-footer {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-footer);
+  padding: 20px 0;
+  font-size: 13px;
+  color: var(--ink-500);
+}
+
+/* Main workspace */
+body.bills-page .bills-main {
+  background: var(--surface);
+  color: var(--ink-950);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-bottom: 48px;
+  font-variant-numeric: tabular-nums;
+}
+
+body.bills-page .bills-main a {
+  color: var(--lavender);
+}
+
+body.bills-page .bills-main a:hover {
+  color: var(--lavender-soft);
+}
+
+body.bills-page .bills-main :where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid rgba(117, 237, 148, 0.55);
+  outline-offset: 2px;
+}
+
+body.bills-page .bills-shell {
+  width: min(var(--bills-shell, 1080px), calc(100% - 32px));
+  margin-inline: auto;
+}
+
+/* Hero */
+body.bills-page .page-hero {
+  padding: 32px 0 20px;
+}
+
+body.bills-page .hero-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+body.bills-page .bills-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+body.bills-page .snapshot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--green-border);
+  background: var(--green-surface);
+  color: var(--ink-950);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+body.bills-page .snapshot-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  flex: 0 0 auto;
+}
+
+body.bills-page .snapshot-pill.is-blocked {
+  border-color: var(--refusal-border);
+  background: var(--refusal-bg);
+  color: var(--refusal-ink);
+}
+
+body.bills-page .snapshot-pill.is-blocked .snapshot-dot {
+  background: var(--refusal-border);
+}
+
+body.bills-page .bills-main .kicker {
+  margin: 0 0 6px;
+  color: var(--lavender);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.bills-page .bills-main h1 {
+  margin: 0 0 10px;
+  font-size: clamp(30px, 4.2vw, 44px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink-950);
+}
+
+body.bills-page .bills-main h2 {
+  margin: 0 0 10px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink-950);
+}
+
+body.bills-page .bills-main h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-950);
+}
+
+body.bills-page .bills-main .page-lede {
+  margin: 0;
+  max-width: 74ch;
+  color: var(--ink-600);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+body.bills-page .bills-bullets {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 24px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-600);
+}
+
+@media (max-width: 760px) {
+  body.bills-page .bills-bullets {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.bills-page .bills-bullets li {
+  position: relative;
+  padding-left: 15px;
+}
+
+body.bills-page .bills-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.58em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lavender);
+}
+
+body.bills-page .bills-bullets strong {
+  color: var(--ink-950);
+  font-weight: 600;
+}
+
+/* Mode tabs */
+body.bills-page .mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line-card);
+  background: var(--surface-input);
+}
+
+@media (max-width: 640px) {
+  body.bills-page .mode-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.bills-page .mode-tab {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-800);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+body.bills-page .mode-tab-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-500);
+}
+
+body.bills-page .mode-tab:hover {
+  border-color: var(--lavender-border);
+  background: var(--surface-cool);
+  color: var(--ink-950);
+}
+
+body.bills-page .mode-tab.is-active {
+  background: var(--green-cta);
+  border-color: var(--green-cta);
+  color: var(--green-ink);
+}
+
+body.bills-page .mode-tab.is-active .mode-tab-sub {
+  color: rgba(16, 23, 18, 0.78);
+}
+
+/* Cards and form controls */
+body.bills-page .card {
+  background: linear-gradient(155deg, var(--surface-card-elevated), var(--surface-card) 82%);
+  border: 1px solid var(--line-card);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 560px) {
+  body.bills-page .card {
+    padding: 16px;
+  }
+}
+
+body.bills-page .controls-grid {
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) minmax(165px, 0.9fr) minmax(190px, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+}
+
+body.bills-page .browse-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(180px, 0.9fr) auto;
+  gap: 14px;
+  align-items: end;
+  margin-top: 14px;
+}
+
+body.bills-page .chain-controls-grid {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.75fr) minmax(175px, 1fr) minmax(240px, 1.45fr) minmax(145px, 0.85fr);
+  gap: 14px;
+  align-items: end;
+}
+
+@media (max-width: 920px) {
+  body.bills-page .controls-grid,
+  body.bills-page .chain-controls-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  body.bills-page .browse-filter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  body.bills-page .controls-grid,
+  body.bills-page .chain-controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.bills-page .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+body.bills-page .field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--lavender);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body.bills-page .field input[type="text"],
+body.bills-page .field select {
+  min-height: 44px;
+  width: 100%;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-input);
+  background: var(--surface-input);
+  color: var(--ink-950);
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+}
+
+body.bills-page .field select {
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+body.bills-page .field-hint {
+  font-size: 12px;
+  color: var(--ink-500);
+}
+
+body.bills-page .slider-row {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 18px;
+  align-items: center;
+}
+
+@media (max-width: 700px) {
+  body.bills-page .slider-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.bills-page input[type="range"] {
+  width: 100%;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+body.bills-page .preset-row,
+body.bills-page .term-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+body.bills-page .section-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+
+body.bills-page .count-badge {
+  font-size: 13px;
+  color: var(--ink-600);
+  font-family: var(--font-mono);
+}
+
+/* Buttons and chips */
+body.bills-page .btn {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: filter 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+body.bills-page .btn-primary {
+  background: var(--green-cta);
+  color: var(--green-ink);
+  border-color: var(--green-cta);
+}
+
+body.bills-page .btn-primary:hover {
+  filter: brightness(1.07);
+}
+
+body.bills-page .btn-quiet {
+  background: transparent;
+  color: var(--ink-950);
+  border-color: var(--line-strong);
+}
+
+body.bills-page .btn-quiet:hover {
+  border-color: var(--lavender);
+  background: var(--lavender-bg);
+}
+
+body.bills-page .btn-sm {
+  min-height: 32px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+
+body.bills-page .btn-chip {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--lavender-border);
+  background: var(--surface-cool);
+  color: var(--ink-800);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+body.bills-page .btn-chip:hover {
+  border-color: var(--green);
+  color: var(--ink-950);
+  background: var(--green-surface);
+}
+
+body.bills-page .btn-chip.is-active {
+  border-color: var(--green-cta);
+  background: var(--green-cta);
+  color: var(--green-ink);
+  font-weight: 700;
+}
+
+body.bills-page .example-chips {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+body.bills-page .example-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  margin-right: 4px;
+}
+
+/* Custom secondary-market price collapsible */
+body.bills-page .custom-price-details {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-input);
+  padding: 10px 14px;
+}
+
+body.bills-page .custom-price-details summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lavender);
+  user-select: none;
+}
+
+body.bills-page .custom-price-body {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(190px, 260px) auto 1fr;
+  gap: 10px 14px;
+  align-items: end;
+}
+
+@media (max-width: 700px) {
+  body.bills-page .custom-price-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.bills-page .custom-price-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-500);
+  align-self: center;
+}
+
+/* Badges and pills */
+body.bills-page .term-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--lavender-border);
+  background: var(--lavender-bg);
+  color: var(--lavender-soft);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body.bills-page .bps-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body.bills-page .yield-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+}
+
+body.bills-page .yield-inline .mono {
+  white-space: nowrap;
+}
+
+body.bills-page .bps-badge--up {
+  background: var(--green-surface);
+  border: 1px solid var(--green-border);
+  color: var(--green);
+}
+
+body.bills-page .bps-badge--down {
+  background: var(--coral-surface);
+  border: 1px solid var(--coral-border);
+  color: var(--coral);
+}
+
+body.bills-page .bps-badge--flat {
+  background: var(--surface-cool);
+  border: 1px solid var(--line);
+  color: var(--ink-600);
+}
+
+body.bills-page .unverified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--amber-border);
+  background: var(--amber-surface);
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+
+body.bills-page .verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--green-border);
+  background: var(--green-surface);
+  color: var(--green);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Browse table */
+body.bills-page .browse-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-input);
+}
+
+body.bills-page table.browse-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+body.bills-page table.browse-table th,
+body.bills-page table.browse-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+body.bills-page table.browse-table th {
+  background: var(--surface-cool);
+  color: var(--lavender);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+body.bills-page table.browse-table tbody tr {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+body.bills-page table.browse-table tbody tr:hover {
+  background: rgba(117, 237, 148, 0.07);
+}
+
+body.bills-page table.browse-table tbody tr.is-selected {
+  background: var(--green-surface);
+  box-shadow: inset 3px 0 0 var(--green);
+}
+
+body.bills-page table.browse-table tr:last-child td {
+  border-bottom: 0;
+}
+
+body.bills-page .cell-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-500);
+  margin-top: 2px;
+}
+
+body.bills-page .cell-cash {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+body.bills-page .browse-pagination {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+body.bills-page .browse-pagination-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.bills-page .empty-state {
+  padding: 20px;
+  text-align: center;
+  color: var(--ink-500);
+  font-size: 14px;
+}
+
+/* Refusal card */
+body.bills-page .refusal-card {
+  background: var(--refusal-bg);
+  border: 1px solid var(--refusal-border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  color: var(--refusal-ink);
+}
+
+body.bills-page .refusal-code {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--refusal-badge);
+  border: 1px solid var(--refusal-border);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+body.bills-page .refusal-card p {
+  margin: 0;
+  color: var(--refusal-ink);
+}
+
+body.bills-page .picker-panel {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(184, 93, 124, 0.45);
+}
+
+body.bills-page .picker-coverage-note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-600);
+}
+
+body.bills-page .picker-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+body.bills-page .picker-btn {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--lavender-border);
+  background: var(--surface-card);
+  color: var(--ink-950);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+body.bills-page .picker-btn:hover {
+  border-color: var(--green);
+  background: var(--green-surface);
+}
+
+body.bills-page .picker-btn strong {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--green);
+}
+
+body.bills-page .picker-btn span {
+  font-size: 13px;
+  color: var(--ink-600);
+}
+
+/* Receipt and chain headers + KPI grids */
+body.bills-page .receipt-header,
+body.bills-page .chain-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+body.bills-page .receipt-subtitle,
+body.bills-page .chain-subtitle {
+  margin: 0;
+  color: var(--ink-600);
+  font-size: 14.5px;
+}
+
+body.bills-page .receipt-actions,
+body.bills-page .chain-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.bills-page .summary-grid,
+body.bills-page .chain-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 960px) {
+  body.bills-page .summary-grid,
+  body.bills-page .chain-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  body.bills-page .summary-grid,
+  body.bills-page .chain-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.bills-page .summary-tile {
+  background: var(--surface-cool);
+  border: 1px solid var(--line-card);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+body.bills-page .summary-tile.is-highlight {
+  border-color: var(--green-border);
+  background: var(--green-surface);
+}
+
+body.bills-page .summary-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lavender);
+  margin-bottom: 6px;
+}
+
+body.bills-page .summary-value {
+  font-family: var(--font-mono);
+  font-size: clamp(20px, 2.1vw, 24px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-950);
+  white-space: nowrap;
+}
+
+body.bills-page .summary-value.is-positive {
+  color: var(--green);
+}
+
+body.bills-page .summary-value.is-negative {
+  color: var(--coral);
+}
+
+body.bills-page .summary-sub {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--ink-600);
+}
+
+/* Explanation, Telescoping Identity, Stop-Reason banner */
+body.bills-page .explanation-box,
+body.bills-page .telescoping-box {
+  background: var(--surface-warm);
+  border: 1px solid var(--lavender-border);
+  border-radius: var(--radius-sm);
+  padding: 15px 18px;
+  margin-bottom: 16px;
+}
+
+body.bills-page .telescoping-box {
+  border-color: var(--green-border);
+  background: linear-gradient(145deg, rgba(28, 43, 35, 0.55), var(--surface-warm) 80%);
+}
+
+body.bills-page .telescoping-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+body.bills-page .telescoping-head h3 {
+  margin: 0;
+}
+
+body.bills-page .explanation-box p,
+body.bills-page .telescoping-box p {
+  margin: 0 0 10px;
+  color: var(--ink-800);
+  font-size: 14px;
+}
+
+body.bills-page .identity-equation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--green);
+  background: var(--surface-input);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+body.bills-page .stop-reason-banner {
+  background: var(--amber-surface);
+  border: 1px solid var(--amber-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--ink-950);
+  font-size: 13.5px;
+}
+
+body.bills-page .stop-reason-code {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(245, 201, 122, 0.16);
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Legs and hops tables */
+body.bills-page .legs-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+
+body.bills-page table.legs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+body.bills-page table.legs-table th,
+body.bills-page table.legs-table td {
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+body.bills-page table.legs-table td.col-cusip,
+body.bills-page table.legs-table td.col-term,
+body.bills-page table.legs-table td.col-date,
+body.bills-page table.legs-table td.col-money,
+body.bills-page table.legs-table td.col-rates,
+body.bills-page table.legs-table td.col-pdf-file {
+  white-space: nowrap;
+}
+
+body.bills-page table.legs-table th {
+  background: var(--surface-cool);
+  color: var(--lavender);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+body.bills-page table.legs-table td.mono,
+body.bills-page table.browse-table td.mono {
+  font-family: var(--font-mono);
+}
+
+body.bills-page table.legs-table tr:last-child td {
+  border-bottom: 0;
+}
+
+body.bills-page table.chain-hops-table tbody tr {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+body.bills-page table.chain-hops-table tbody tr:hover {
+  background: rgba(117, 237, 148, 0.07);
+}
+
+body.bills-page table.chain-hops-table tbody tr.is-selected {
+  background: var(--green-surface);
+  box-shadow: inset 3px 0 0 var(--green);
+}
+
+body.bills-page .pdf-link-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+body.bills-page .print-pdf-sources,
+body.bills-page .pdf-url-print {
+  display: none;
+}
+
+/* Provenance and disclaimer */
+body.bills-page .provenance-box {
+  background: var(--surface-input);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  margin-bottom: 12px;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-600);
+}
+
+body.bills-page .provenance-box--spaced {
+  margin-top: 14px;
+}
+
+body.bills-page .provenance-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+}
+
+body.bills-page .provenance-row strong {
+  color: var(--lavender);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+body.bills-page .hash-mono {
+  font-family: var(--font-mono);
+  color: var(--ink-800);
+  word-break: break-all;
+}
+
+body.bills-page .disclaimer-bar {
+  font-size: 13px;
+  color: var(--ink-500);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+body.bills-page [hidden] {
+  display: none !important;
+}

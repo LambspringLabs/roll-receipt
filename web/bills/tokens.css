@@ -1,0 +1,76 @@
+/*
+ * Design tokens for the Treasury Bill Roll Receipt UI:
+ *   - Charcoal-purple dark surfaces, Source Sans 3, lavender labels, green controls
+ *   - Local same-origin font copy in ./fonts/SourceSans3VF-Upright.woff2
+ * Scoped to standalone body.bills-page:not(.lab-page) and .bills-main so embedding
+ * inside an outer host site never collides with outer chrome tokens.
+ */
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("./fonts/SourceSans3VF-Upright.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+body.bills-page:not(.lab-page),
+body.bills-page .bills-main {
+  color-scheme: dark;
+  --font-sans: "Source Sans 3", "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+
+  /* Core charcoal-purple surfaces */
+  --surface: #101014;
+  --surface-cool: #17161e;
+  --surface-warm: #15131b;
+  --surface-card: #1a1822;
+  --surface-card-elevated: #201c28;
+  --surface-input: #100e16;
+  --surface-footer: #0b0a0f;
+
+  /* Typography inks */
+  --ink-950: #f1f1ef;
+  --ink-800: #d3d6dc;
+  --ink-600: #bfc2cc;
+  --ink-500: #a5aab5;
+
+  /* Borders and dividers */
+  --line: #37343f;
+  --line-card: #403a4b;
+  --line-strong: #686473;
+  --line-input: #73667e;
+
+  /* Brand accents: lavender labels and green controls */
+  --lavender: #c9a5f0;
+  --lavender-soft: #e7d7fa;
+  --lavender-bg: #342644;
+  --lavender-border: #655171;
+  --green: #75ed94;
+  --green-cta: #85e99f;
+  --green-ink: #101712;
+  --green-surface: #1c2b23;
+  --green-border: rgba(120, 228, 147, 0.34);
+
+  /* Semantic delta and warning accents */
+  --coral: #ff9b93;
+  --coral-surface: #2d1a20;
+  --coral-border: rgba(255, 155, 147, 0.42);
+  --amber: #f5c97a;
+  --amber-surface: #2b2316;
+  --amber-border: rgba(245, 201, 122, 0.48);
+
+  /* Refusal / alert accents */
+  --refusal-bg: #291822;
+  --refusal-border: #b85d7c;
+  --refusal-ink: #ffd6e2;
+  --refusal-badge: #4a2032;
+
+  /* Layout and elevation */
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 24px;
+  --shell: 1080px;
+  --bills-shell: 1080px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 16px 45px rgba(0, 0, 0, 0.3);
+}

@@ -1,0 +1,65 @@
+{
+  "fixture_id": "negative_multiple_replacements",
+  "description": "Synthetic snapshot containing two non-CMB 26-Week replacement candidates settling on 2026-12-24 must refuse with MULTIPLE_REPLACEMENTS",
+  "snapshot_mode": "inline",
+  "inline_snapshot": {
+    "schema_version": "treasury-bills-snapshot/v1",
+    "snapshot_date": "2026-12-26",
+    "rows": [
+      {
+        "cusip": "912796BB4",
+        "security_type": "Bill",
+        "security_term": "26-Week",
+        "term_weeks": 26,
+        "auction_date": "2026-06-22",
+        "issue_date": "2026-06-25",
+        "maturity_date": "2026-12-24",
+        "price_per100": "98.058667",
+        "reopening": false,
+        "is_cmb": false,
+        "pdf_results_filename": "R_20260622_1.pdf",
+        "pdf_announcement_filename": "A_20260618_3.pdf",
+        "source": "synthetic"
+      },
+      {
+        "cusip": "912796CC1",
+        "security_type": "Bill",
+        "security_term": "26-Week",
+        "term_weeks": 26,
+        "auction_date": "2026-12-21",
+        "issue_date": "2026-12-24",
+        "maturity_date": "2027-06-24",
+        "price_per100": "97.725000",
+        "reopening": false,
+        "is_cmb": false,
+        "pdf_results_filename": "R_20261221_2.pdf",
+        "pdf_announcement_filename": "A_20261217_3.pdf",
+        "source": "synthetic"
+      },
+      {
+        "cusip": "912796DD8",
+        "security_type": "Bill",
+        "security_term": "26-Week",
+        "term_weeks": 26,
+        "auction_date": "2026-12-21",
+        "issue_date": "2026-12-24",
+        "maturity_date": "2027-06-24",
+        "price_per100": "97.730000",
+        "reopening": false,
+        "is_cmb": false,
+        "pdf_results_filename": "R_20261221_3.pdf",
+        "pdf_announcement_filename": "A_20261217_4.pdf",
+        "source": "synthetic"
+      }
+    ]
+  },
+  "input": {
+    "cusip": "912796BB4",
+    "issue_date": "2026-06-25",
+    "face_cents": "1000000"
+  },
+  "expected": {
+    "ok": false,
+    "refusal_code": "MULTIPLE_REPLACEMENTS"
+  }
+}

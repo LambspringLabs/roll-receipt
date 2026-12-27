@@ -1,0 +1,166 @@
+{
+  "schema_version": "treasury-bills-manifest/v1",
+  "snapshot_schema_version": "treasury-bills-snapshot/v2",
+  "snapshot_date": "2026-12-27",
+  "snapshot_file": "auctions-2026-12-27.json",
+  "sha256": "4ff2cf1558f21167cda698b04401334f48f4530ccf124339e3091bed5d2f4680",
+  "byte_length": 370996,
+  "row_count": 693,
+  "priced_row_count": 690,
+  "pending_row_count": 3,
+  "sources": {
+    "fiscaldata_auctions_query": {
+      "endpoint": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query",
+      "query": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=security_type:eq:Bill,issue_date:gte:2024-12-01&sort=issue_date,cusip&page[size]=1000",
+      "row_count": 628,
+      "max_issue_date": "2026-10-22",
+      "max_priced_issue_date": "2026-10-20",
+      "total_pages": 1,
+      "total_count": 628,
+      "lag_note": "Fiscal Data auctions_query latest priced bill issue_date was 2026-10-20 (latest announced 2026-10-22); rows after that date were supplied by official TreasuryDirect TA_WS.",
+      "page_hashes": [
+        {
+          "page": 1,
+          "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=security_type:eq:Bill,issue_date:gte:2024-12-01&sort=issue_date,cusip&page[size]=1000&page[number]=1",
+          "rows": 628,
+          "sha256": "be9d18cb6c38fa5e15ec1cefb0fe1cc9865a497e4cc5b57b79818d499a4168f1"
+        }
+      ]
+    },
+    "treasurydirect_ta_ws": {
+      "endpoint": "https://www.treasurydirect.gov/TA_WS/securities/search",
+      "query": "https://www.treasurydirect.gov/TA_WS/securities/search?format=json&type=Bill&issueDate=2024-12-01,2027-02-10",
+      "row_count": 693,
+      "max_issue_date": "2026-12-31",
+      "max_priced_issue_date": "2026-12-29",
+      "raw_sha256": "0a94b8811eaa652403f6ee26e8cee319c3ec47ee78ea418c99221d96a6b1f0bc"
+    },
+    "reconciliation": {
+      "overlap_rows": 628,
+      "overlap_priced_verified_exact": 625,
+      "overlap_rates_verified_exact": 625,
+      "updated_pending_from_treasurydirect": 3,
+      "added_post_lag_from_treasurydirect": 65,
+      "conflicts": 0
+    }
+  },
+  "golden_verification": {
+    "old_cusip": "912797TC1",
+    "old_issue_date": "2026-06-25",
+    "new_cusip": "912797XN2",
+    "new_issue_date": "2026-12-24",
+    "receipt_id": "97357522450b336abcd7f5928d69d41e2714ccf9c228bf7371cac132d97a3821",
+    "amounts": {
+      "face_cents": "1000000",
+      "face_dollars": "$10,000.00",
+      "cost_old_cents": "980587",
+      "cost_old_dollars": "$9,805.87",
+      "cost_new_cents": "977250",
+      "cost_new_dollars": "$9,772.50",
+      "interest_earned_cents": "19413",
+      "interest_earned_dollars": "$194.13",
+      "cash_remaining_cents": "22750",
+      "cash_remaining_dollars": "$227.50",
+      "replacement_delta_cents": "3337",
+      "replacement_delta_dollars": "$33.37",
+      "replacement_delta_signed_dollars": "+$33.37",
+      "old_investment_rate": "3.970",
+      "new_investment_rate": "4.669",
+      "investment_rate_delta_bps": "69.9",
+      "investment_rate_delta_display": "+69.9 bps",
+      "old_discount_rate": "3.840",
+      "new_discount_rate": "4.500",
+      "discount_rate_delta_bps": "66.0",
+      "discount_rate_delta_display": "+66.0 bps"
+    }
+  },
+  "golden_52week_verification": {
+    "old_cusip": "912797TC1",
+    "old_issue_date": "2025-12-26",
+    "new_cusip": "912797XL6",
+    "new_issue_date": "2026-12-24",
+    "receipt_id": "c2caa138094e62e8f7173043de2778b548c0c871a3681cfc76cfa3f10e820060",
+    "amounts": {
+      "face_cents": "1000000",
+      "face_dollars": "$10,000.00",
+      "cost_old_cents": "965918",
+      "cost_old_dollars": "$9,659.18",
+      "cost_new_cents": "954348",
+      "cost_new_dollars": "$9,543.48",
+      "interest_earned_cents": "34082",
+      "interest_earned_dollars": "$340.82",
+      "cash_remaining_cents": "45652",
+      "cash_remaining_dollars": "$456.52",
+      "replacement_delta_cents": "11570",
+      "replacement_delta_dollars": "$115.70",
+      "replacement_delta_signed_dollars": "+$115.70",
+      "old_investment_rate": "3.517",
+      "new_investment_rate": "4.741",
+      "investment_rate_delta_bps": "122.4",
+      "investment_rate_delta_display": "+122.4 bps",
+      "old_discount_rate": "3.380",
+      "new_discount_rate": "4.515",
+      "discount_rate_delta_bps": "113.5",
+      "discount_rate_delta_display": "+113.5 bps"
+    }
+  },
+  "pdf_link_checks": {
+    "total_checked": 690,
+    "all_http_200": true,
+    "all_content_type_pdf": true,
+    "featured": [
+      {
+        "url": "https://fiscaldata.treasury.gov/static-data/published-reports/auctions-query/results/R_20251223_2.pdf",
+        "status": 200,
+        "content_type": "application/pdf"
+      },
+      {
+        "url": "https://fiscaldata.treasury.gov/static-data/published-reports/auctions-query/results/R_20260526_1.pdf",
+        "status": 200,
+        "content_type": "application/pdf"
+      },
+      {
+        "url": "https://fiscaldata.treasury.gov/static-data/published-reports/auctions-query/results/R_20260622_1.pdf",
+        "status": 200,
+        "content_type": "application/pdf"
+      },
+      {
+        "url": "https://fiscaldata.treasury.gov/static-data/published-reports/auctions-query/results/R_20261123_1.pdf",
+        "status": 200,
+        "content_type": "application/pdf"
+      },
+      {
+        "url": "https://fiscaldata.treasury.gov/static-data/published-reports/auctions-query/results/R_20261221_2.pdf",
+        "status": 200,
+        "content_type": "application/pdf"
+      },
+      {
+        "url": "https://fiscaldata.treasury.gov/static-data/published-reports/auctions-query/results/R_20261222_2.pdf",
+        "status": 200,
+        "content_type": "application/pdf"
+      }
+    ]
+  },
+  "raw_provenance_files": [
+    {
+      "file": "raw/fiscaldata-golden-query.json",
+      "sha256": "d1ff9bd4f9d42ed32ebe587f0fd41c2ba6bc812bea6cd69068c43817476eca29",
+      "byte_length": 22083
+    },
+    {
+      "file": "raw/treasurydirect-912797TC1.json",
+      "sha256": "f986b5bfddbf66ab693dd5a11b7b7f828df672034a733ead04ed61e2da9e095c",
+      "byte_length": 27337
+    },
+    {
+      "file": "raw/treasurydirect-912797XN2.json",
+      "sha256": "7158726aed040a0e9b42f991881f781c8a6652d41f98c607d3f7c6a25853d3e9",
+      "byte_length": 6999
+    },
+    {
+      "file": "raw/treasurydirect-912797XL6.json",
+      "sha256": "e81230b8237bee4e87071a24e060dd02c1c02b91ea9ebaaafb62bea0a17df7ad",
+      "byte_length": 7001
+    }
+  ]
+}

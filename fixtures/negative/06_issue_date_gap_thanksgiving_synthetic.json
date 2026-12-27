@@ -1,0 +1,50 @@
+{
+  "fixture_id": "negative_issue_date_gap_thanksgiving_synthetic",
+  "description": "Synthetic Thanksgiving-week settlement date gap: old 26-Week bill matures Thursday 2026-11-26 while replacement settles Friday 2026-11-27; refuses with ISSUE_DATE_GAP",
+  "snapshot_mode": "inline",
+  "inline_snapshot": {
+    "schema_version": "treasury-bills-snapshot/v1",
+    "snapshot_date": "2026-12-26",
+    "rows": [
+      {
+        "cusip": "912796BB4",
+        "security_type": "Bill",
+        "security_term": "26-Week",
+        "term_weeks": 26,
+        "auction_date": "2026-05-26",
+        "issue_date": "2026-05-28",
+        "maturity_date": "2026-11-26",
+        "price_per100": "98.144583",
+        "reopening": false,
+        "is_cmb": false,
+        "pdf_results_filename": "R_20260526_1.pdf",
+        "pdf_announcement_filename": "A_20260521_2.pdf",
+        "source": "synthetic"
+      },
+      {
+        "cusip": "912796CC1",
+        "security_type": "Bill",
+        "security_term": "26-Week",
+        "term_weeks": 26,
+        "auction_date": "2026-11-23",
+        "issue_date": "2026-11-27",
+        "maturity_date": "2027-05-27",
+        "price_per100": "97.817944",
+        "reopening": false,
+        "is_cmb": false,
+        "pdf_results_filename": "R_20261123_1.pdf",
+        "pdf_announcement_filename": "A_20261119_3.pdf",
+        "source": "synthetic"
+      }
+    ]
+  },
+  "input": {
+    "cusip": "912796BB4",
+    "issue_date": "2026-05-28",
+    "face_cents": "1000000"
+  },
+  "expected": {
+    "ok": false,
+    "refusal_code": "ISSUE_DATE_GAP"
+  }
+}

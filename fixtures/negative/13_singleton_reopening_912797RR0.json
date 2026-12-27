@@ -1,0 +1,30 @@
+{
+  "fixture_id": "negative_singleton_reopening_912797RR0",
+  "description": "P1 regression: in the pinned 2026-12-26 snapshot 912797RR0 has exactly one row and it is a reopening (4-Week, issued 2025-11-04); its 2025-08-05 and 2025-10-07 auctions predate that snapshot's window. Omitting issue_date must refuse with AMBIGUOUS_PURCHASE_AUCTION instead of silently selecting the only loaded auction",
+  "snapshot_mode": "pinned_file",
+  "pinned_snapshot_file": "auctions-2026-12-26.json",
+  "pinned_snapshot_sha256": "b8c041eb538420ec8d9b67075de177cf63c4a19d8203f6a85d2fa932f2529b63",
+  "input": {
+    "cusip": "912797RR0",
+    "issue_date": null,
+    "face_cents": "1000000"
+  },
+  "expected": {
+    "ok": false,
+    "refusal_code": "AMBIGUOUS_PURCHASE_AUCTION",
+    "min_candidates": 1,
+    "max_candidates": 1,
+    "refusal_fields": {
+      "available_issue_dates": [
+        "2025-11-04"
+      ],
+      "earlier_auctions_may_predate_snapshot": true,
+      "snapshot_issue_date_start": "2025-11-01"
+    },
+    "message_includes": [
+      "exact purchase issue date",
+      "2025-11-04",
+      "may predate snapshot coverage"
+    ]
+  }
+}

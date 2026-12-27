@@ -1,0 +1,16 @@
+{
+  "fixture_id": "negative_price_pending_912797VJ3",
+  "description": "Real 26-Week bill 912797VJ3 maturing 2026-12-31 pairs with announced unauctioned 912797XP7 in the pinned 2026-12-26 snapshot and must refuse with PRICE_PENDING (pinned so refreshes on/after the 2026-12-28 auction stay green)",
+  "snapshot_mode": "pinned_file",
+  "pinned_snapshot_file": "auctions-2026-12-26.json",
+  "pinned_snapshot_sha256": "b8c041eb538420ec8d9b67075de177cf63c4a19d8203f6a85d2fa932f2529b63",
+  "input": {
+    "cusip": "912797VJ3",
+    "issue_date": "2026-07-02",
+    "face_cents": "1000000"
+  },
+  "expected": {
+    "ok": false,
+    "refusal_code": "PRICE_PENDING"
+  }
+}

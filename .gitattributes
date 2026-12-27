@@ -1,0 +1,9 @@
+# Enforce LF line endings so SHA-256 snapshot verification stays identical across Windows and Unix clones.
+* text=auto eol=lf
+*.json text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.woff2 binary

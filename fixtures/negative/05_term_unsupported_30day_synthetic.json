@@ -1,0 +1,38 @@
+{
+  "fixture_id": "negative_term_unsupported_30day_synthetic",
+  "description": "Synthetic non-CMB day-denominated 30-Day bill (term_weeks null) must refuse with TERM_UNSUPPORTED",
+  "snapshot_mode": "inline",
+  "inline_snapshot": {
+    "schema_version": "treasury-bills-snapshot/v2",
+    "snapshot_date": "2026-12-27",
+    "row_count": 1,
+    "rows": [
+      {
+        "cusip": "912796BB4",
+        "security_type": "Bill",
+        "security_term": "30-Day",
+        "term_weeks": null,
+        "auction_date": "2026-03-05",
+        "issue_date": "2026-03-10",
+        "maturity_date": "2026-04-09",
+        "price_per100": "99.650000",
+        "investment_rate": "4.270",
+        "discount_rate": "4.200",
+        "reopening": false,
+        "is_cmb": false,
+        "pdf_results_filename": "R_20260305_1.pdf",
+        "pdf_announcement_filename": "A_20260303_1.pdf",
+        "source": "synthetic"
+      }
+    ]
+  },
+  "input": {
+    "cusip": "912796BB4",
+    "issue_date": "2026-03-10",
+    "face_cents": "1000000"
+  },
+  "expected": {
+    "ok": false,
+    "refusal_code": "TERM_UNSUPPORTED"
+  }
+}

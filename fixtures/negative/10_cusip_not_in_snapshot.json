@@ -1,0 +1,14 @@
+{
+  "fixture_id": "negative_cusip_not_in_snapshot",
+  "description": "Valid check-digit CUSIP 912796AA7 not present in the 2026-12-26 snapshot must refuse with CUSIP_NOT_IN_SNAPSHOT",
+  "snapshot_mode": "committed",
+  "input": {
+    "cusip": "912796AA7",
+    "issue_date": null,
+    "face_cents": "1000000"
+  },
+  "expected": {
+    "ok": false,
+    "refusal_code": "CUSIP_NOT_IN_SNAPSHOT"
+  }
+}

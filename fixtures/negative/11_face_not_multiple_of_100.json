@@ -1,0 +1,14 @@
+{
+  "fixture_id": "negative_face_not_multiple_of_100",
+  "description": "Face value of $150 (not a multiple of $100) must refuse with FACE_NOT_MULTIPLE_OF_100",
+  "snapshot_mode": "committed",
+  "input": {
+    "cusip": "912797TC1",
+    "issue_date": "2026-06-25",
+    "face_dollars": "150"
+  },
+  "expected": {
+    "ok": false,
+    "refusal_code": "FACE_NOT_MULTIPLE_OF_100"
+  }
+}

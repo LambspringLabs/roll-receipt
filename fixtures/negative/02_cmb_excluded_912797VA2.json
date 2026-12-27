@@ -1,0 +1,14 @@
+{
+  "fixture_id": "negative_cmb_excluded_912797VA2",
+  "description": "Real 9-Day Cash Management Bill (912797VA2, issued 2026-11-24) must be excluded with CMB_EXCLUDED",
+  "snapshot_mode": "committed",
+  "input": {
+    "cusip": "912797VA2",
+    "issue_date": "2026-11-24",
+    "face_cents": "1000000"
+  },
+  "expected": {
+    "ok": false,
+    "refusal_code": "CMB_EXCLUDED"
+  }
+}

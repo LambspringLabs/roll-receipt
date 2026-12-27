@@ -1,0 +1,28 @@
+{
+  "fixture_id": "negative_singleton_reopening_committed_912797MR5",
+  "description": "P1 regression against the live committed snapshot: 912797MR5 has exactly one row from the fixed 2024-12-01 window start and it is a reopening (4-Week, issued 2024-12-03). Omitting issue_date must refuse with AMBIGUOUS_PURCHASE_AUCTION",
+  "snapshot_mode": "committed",
+  "input": {
+    "cusip": "912797MR5",
+    "issue_date": null,
+    "face_cents": "1000000"
+  },
+  "expected": {
+    "ok": false,
+    "refusal_code": "AMBIGUOUS_PURCHASE_AUCTION",
+    "min_candidates": 1,
+    "max_candidates": 1,
+    "refusal_fields": {
+      "available_issue_dates": [
+        "2024-12-03"
+      ],
+      "earlier_auctions_may_predate_snapshot": true,
+      "snapshot_issue_date_start": "2024-12-01"
+    },
+    "message_includes": [
+      "exact purchase issue date",
+      "2024-12-03",
+      "may predate snapshot coverage"
+    ]
+  }
+}

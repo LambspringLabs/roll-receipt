@@ -1,0 +1,14 @@
+{
+  "fixture_id": "negative_cusip_check_digit",
+  "description": "Invalid CUSIP check digit (912797TC2 instead of 912797TC1) must refuse with CUSIP_CHECK_DIGIT",
+  "snapshot_mode": "committed",
+  "input": {
+    "cusip": "912797TC2",
+    "issue_date": "2026-06-25",
+    "face_cents": "1000000"
+  },
+  "expected": {
+    "ok": false,
+    "refusal_code": "CUSIP_CHECK_DIGIT"
+  }
+}

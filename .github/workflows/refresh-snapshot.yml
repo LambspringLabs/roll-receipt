@@ -1,0 +1,59 @@
+name: Refresh Treasury snapshot
+
+# Rebuilds the SHA-256 verified Treasury bill snapshot from live Fiscal Data + TreasuryDirect
+# after the regular Tuesday and Thursday bill settlements, re-runs the offline suites against
+# the refreshed data, and commits only when the snapshot or manifest actually changed.
+# Any fail-closed check in scripts/snapshot.mjs (pagination totals, cross-source conflicts,
+# monotonic history, PDF content-type, golden pair) fails the job and nothing is committed.
+
+on:
+  schedule:
+    # 22:30 UTC Tuesday and Thursday (17:30 EST / 18:30 EDT), after settlement and auction results
+    - cron: "30 22 * * 2,4"
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-snapshot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    name: Refresh, verify, and commit snapshot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      # The snapshot builder, unit tests, and fixture verifier have zero runtime dependencies,
+      # so no install step is needed (Playwright is only used by `npm run test:browser`).
+      - name: Refresh snapshot from live Treasury sources
+        run: npm run snapshot
+
+      - name: Run unit tests against the refreshed snapshot
+        run: npm test
+
+      - name: Verify golden and negative fixtures
+        run: npm run verify:fixtures
+
+      - name: Commit and push if the snapshot changed
+        run: |
+          if [ -z "$(git status --porcelain -- data/snapshots)" ]; then
+            echo "Snapshot and manifest unchanged; nothing to commit."
+            exit 0
+          fi
+          snapshot_file="$(node -p "require('./data/snapshots/manifest.json').snapshot_file")"
+          row_count="$(node -p "require('./data/snapshots/manifest.json').row_count")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/snapshots
+          git commit -m "Refresh Treasury snapshot: ${snapshot_file} (${row_count} rows)"
+          git push

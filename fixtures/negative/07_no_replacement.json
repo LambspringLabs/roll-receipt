@@ -1,0 +1,14 @@
+{
+  "fixture_id": "negative_no_replacement_future_maturity",
+  "description": "Real 26-Week bill 912797XN2 maturing 2027-06-24 has no replacement in the 2026-12-26 snapshot and must refuse with NO_REPLACEMENT",
+  "snapshot_mode": "committed",
+  "input": {
+    "cusip": "912797XN2",
+    "issue_date": "2026-12-24",
+    "face_cents": "1000000"
+  },
+  "expected": {
+    "ok": false,
+    "refusal_code": "NO_REPLACEMENT"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "fixture_id": "golden_rounding_half_up_tie",
+  "description": "Round-half-up contract verification including the spec 99.123500 at $100 case and exact half-cent ties distinguishing round-half-up from round-half-even",
+  "kind": "math_tie_cases",
+  "cases": [
+    {
+      "name": "spec_99_123500_at_100_face",
+      "note": "Exact cost is 9912.35 cents -> 9912 cents ($99.12)",
+      "face_cents": "10000",
+      "old_price_per100": "99.123500",
+      "new_price_per100": "99.123500",
+      "expected": {
+        "cost_old_cents": "9912",
+        "cost_old_dollars": "$99.12",
+        "cost_new_cents": "9912",
+        "interest_earned_cents": "88",
+        "cash_remaining_cents": "88",
+        "replacement_delta_cents": "0"
+      }
+    },
+    {
+      "name": "exact_half_cent_tie_99_123500_at_1000_face",
+      "note": "Exact cost is 99123.5 cents -> rounds half-up to 99124 cents ($991.24)",
+      "face_cents": "100000",
+      "old_price_per100": "99.123500",
+      "new_price_per100": "99.000000",
+      "expected": {
+        "cost_old_cents": "99124",
+        "cost_old_dollars": "$991.24",
+        "cost_new_cents": "99000",
+        "interest_earned_cents": "876",
+        "cash_remaining_cents": "1000",
+        "replacement_delta_cents": "124"
+      }
+    },
+    {
+      "name": "distinguish_half_up_vs_half_even_at_100_face",
+      "note": "Exact cost is 9912.5 cents -> half-up yields 9913 ($99.13), whereas half-even would yield 9912 ($99.12)",
+      "face_cents": "10000",
+      "old_price_per100": "99.125000",
+      "new_price_per100": "99.000000",
+      "expected": {
+        "cost_old_cents": "9913",
+        "cost_old_dollars": "$99.13",
+        "cost_new_cents": "9900",
+        "interest_earned_cents": "87",
+        "cash_remaining_cents": "100",
+        "replacement_delta_cents": "13"
+      }
+    },
+    {
+      "name": "distinguish_half_up_vs_half_even_at_1000_face",
+      "note": "Exact cost is 99122.5 cents -> half-up yields 99123 ($991.23), whereas half-even would yield 99122 ($991.22)",
+      "face_cents": "100000",
+      "old_price_per100": "99.122500",
+      "new_price_per100": "99.000000",
+      "expected": {
+        "cost_old_cents": "99123",
+        "cost_old_dollars": "$991.23",
+        "cost_new_cents": "99000",
+        "interest_earned_cents": "877",
+        "cash_remaining_cents": "1000",
+        "replacement_delta_cents": "123"
+      }
+    }
+  ]
+}

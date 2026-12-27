@@ -1,0 +1,15 @@
+{
+  "fixture_id": "negative_ambiguous_reopening_912797TC1",
+  "description": "Supplying 912797TC1 without an issue_date must refuse because the snapshot contains four purchase auctions (52-Week, 26-Week, 13-Week, 6-Week reopenings)",
+  "snapshot_mode": "committed",
+  "input": {
+    "cusip": "912797TC1",
+    "issue_date": null,
+    "face_cents": "1000000"
+  },
+  "expected": {
+    "ok": false,
+    "refusal_code": "AMBIGUOUS_PURCHASE_AUCTION",
+    "min_candidates": 4
+  }
+}

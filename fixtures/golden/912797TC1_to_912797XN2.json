@@ -1,0 +1,70 @@
+{
+  "fixture_id": "golden_912797TC1_to_912797XN2",
+  "description": "26-Week Treasury bill rollover settling 2026-12-24 at $10,000 face value (verified against live US Treasury auction records)",
+  "snapshot_mode": "committed",
+  "input": {
+    "cusip": "912797TC1",
+    "issue_date": "2026-06-25",
+    "face_cents": "1000000"
+  },
+  "expected": {
+    "ok": true,
+    "pricing_basis": "official_auction",
+    "pinned_snapshot_file": "auctions-2026-12-26.json",
+    "pinned_snapshot_sha256": "b8c041eb538420ec8d9b67075de177cf63c4a19d8203f6a85d2fa932f2529b63",
+    "receipt_id": "7fd056e7ce769476abb6105358eafe6d3ab84897dd149523ce3de9707356062f",
+    "old_leg": {
+      "cusip": "912797TC1",
+      "security_term": "26-Week",
+      "auction_date": "2026-06-22",
+      "issue_date": "2026-06-25",
+      "maturity_date": "2026-12-24",
+      "price_per100": "98.058667",
+      "official_price_per100": "98.058667",
+      "effective_price_per100": "98.058667",
+      "is_custom_price": false,
+      "investment_rate": "3.970",
+      "discount_rate": "3.840",
+      "pdf_results_filename": "R_20260622_1.pdf",
+      "pdf_results_url": "https://fiscaldata.treasury.gov/static-data/published-reports/auctions-query/results/R_20260622_1.pdf"
+    },
+    "new_leg": {
+      "cusip": "912797XN2",
+      "security_term": "26-Week",
+      "auction_date": "2026-12-21",
+      "issue_date": "2026-12-24",
+      "maturity_date": "2027-06-24",
+      "price_per100": "97.725000",
+      "official_price_per100": "97.725000",
+      "effective_price_per100": "97.725000",
+      "is_custom_price": false,
+      "investment_rate": "4.669",
+      "discount_rate": "4.500",
+      "pdf_results_filename": "R_20261221_2.pdf",
+      "pdf_results_url": "https://fiscaldata.treasury.gov/static-data/published-reports/auctions-query/results/R_20261221_2.pdf"
+    },
+    "amounts": {
+      "face_cents": "1000000",
+      "face_dollars": "$10,000.00",
+      "cost_old_cents": "980587",
+      "cost_old_dollars": "$9,805.87",
+      "cost_new_cents": "977250",
+      "cost_new_dollars": "$9,772.50",
+      "interest_earned_cents": "19413",
+      "interest_earned_dollars": "$194.13",
+      "cash_remaining_cents": "22750",
+      "cash_remaining_dollars": "$227.50",
+      "replacement_delta_cents": "3337",
+      "replacement_delta_dollars": "$33.37",
+      "replacement_delta_signed_dollars": "+$33.37",
+      "old_investment_rate": "3.970",
+      "new_investment_rate": "4.669",
+      "investment_rate_delta_bps": "69.9",
+      "investment_rate_delta_display": "+69.9 bps",
+      "old_discount_rate": "3.840",
+      "new_discount_rate": "4.500",
+      "discount_rate_delta_bps": "66.0",
+      "discount_rate_delta_display": "+66.0 bps"
+    }
+  }
+}

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Treasury Bill Roll Receipt | Lambspring Labs</title>
+  <meta name="description" content="Compare US Treasury bill rollovers and full-year 1099-INT auto-roll chains using exact BigInt fixed-decimal arithmetic and official Treasury auction records.">
+  <meta name="theme-color" content="#101014">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./bills.css">
+  <link rel="stylesheet" href="./print.css" media="print">
+</head>
+<body class="bills-page mode-browse">
+  <a class="skip-link" href="#main">Skip to Treasury bill roll receipt</a>
+
+  <header class="site-header">
+    <div class="bills-shell header-row">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-wordmark">
+          <strong>Lambspring Labs</strong>
+          <small>Roll Receipt</small>
+        </span>
+      </a>
+      <div class="site-bar-actions no-print">
+        <span class="field-hint">Local BigInt verification</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="bills-main">
+    <div class="bills-shell">
+      <section class="page-hero">
+        <div class="hero-top-row">
+          <div>
+            <p class="kicker">US Treasury Bills</p>
+            <h1>Roll Receipt</h1>
+          </div>
+          <div class="bills-status-bar no-print">
+            <span id="snapshot-status-pill" class="snapshot-pill">
+              <span class="snapshot-dot" aria-hidden="true"></span>
+              <span id="snapshot-status-text">Verifying snapshot...</span>
+            </span>
+          </div>
+        </div>
+        <p class="page-lede">
+          Exact cent reconciliation for US Treasury bill rollovers and 2026 1099-INT auto-roll chains, running locally in your browser.
+        </p>
+        <ul class="bills-bullets no-print" aria-label="About and usage">
+          <li><strong>Browse rollovers:</strong> Inspect recent and historical 4-week through 52-week non-CMB rollovers without typing a CUSIP.</li>
+          <li><strong>1099-INT chains:</strong> Reconcile a full year of auto-rolls with exact Box 3 interest, cash returned, and CSV export.</li>
+          <li><strong>Official rates and PDFs:</strong> Cross-verified investment rates, discount rates, yield bps changes, and direct Treasury PDF links.</li>
+          <li><strong>Zero accounts or uploads:</strong> Fixed-decimal BigInt math runs 100% client-side against a SHA-256 verified snapshot.</li>
+        </ul>
+      </section>
+
+      <section id="integrity-block" class="refusal-card" role="alert" hidden>
+        <div id="integrity-code" class="refusal-code">SNAPSHOT_HASH_MISMATCH</div>
+        <h2>Snapshot Verification Failed</h2>
+        <p id="integrity-message"></p>
+        <div id="integrity-hashes" class="provenance-box provenance-box--spaced"></div>
+      </section>
+
+      <div id="calculator-workspace">
+        <div id="mode-tabs" class="mode-tabs no-print" role="tablist" aria-label="Roll Receipt modes">
+          <button type="button" id="tab-browse" class="mode-tab is-active" role="tab" aria-selected="true" aria-controls="browse-panel" data-mode="browse">
+            <span>Browse Rollovers</span>
+            <span class="mode-tab-sub">Recent &amp; historical pairs</span>
+          </button>
+          <button type="button" id="tab-chain" class="mode-tab" role="tab" aria-selected="false" aria-controls="chain-panel-wrap" data-mode="chain">
+            <span>Full-Year Chain (1099-INT)</span>
+            <span class="mode-tab-sub">2026 Box 3 auto-roll log</span>
+          </button>
+          <button type="button" id="tab-lookup" class="mode-tab" role="tab" aria-selected="false" aria-controls="lookup-panel" data-mode="lookup">
+            <span>CUSIP Lookup</span>
+            <span class="mode-tab-sub">Direct CUSIP &amp; custom price</span>
+          </button>
+        </div>
+
+        <!-- Mode 1: Browse Recent & Historical Rollovers -->
+        <section id="browse-panel" class="browse-section no-print" role="tabpanel" aria-labelledby="tab-browse">
+          <div class="card browse-controls">
+            <div class="section-bar">
+              <h2>Browse Verified Rollovers</h2>
+              <span id="browse-count" class="count-badge">Loading rollovers...</span>
+            </div>
+
+            <div id="browse-term-chips" class="term-chips" role="group" aria-label="Filter by bill term">
+              <button type="button" class="btn-chip is-active" data-term-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="btn-chip" data-term-filter="4" aria-pressed="false">4-Week</button>
+              <button type="button" class="btn-chip" data-term-filter="6" aria-pressed="false">6-Week</button>
+              <button type="button" class="btn-chip" data-term-filter="8" aria-pressed="false">8-Week</button>
+              <button type="button" class="btn-chip" data-term-filter="13" aria-pressed="false">13-Week</button>
+              <button type="button" class="btn-chip" data-term-filter="17" aria-pressed="false">17-Week</button>
+              <button type="button" class="btn-chip" data-term-filter="26" aria-pressed="false">26-Week</button>
+              <button type="button" class="btn-chip" data-term-filter="52" aria-pressed="false">52-Week</button>
+            </div>
+
+            <div class="browse-filter-grid">
+              <div class="field">
+                <label for="browse-date-select">Settlement Date</label>
+                <select id="browse-date-select" name="browseDate">
+                  <option value="">All settlement dates</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="browse-face-input">Face Value (USD)</label>
+                <input id="browse-face-input" name="browseFace" type="text" autocomplete="off" spellcheck="false" value="10000">
+              </div>
+
+              <div class="preset-row" aria-label="Quick face values">
+                <button type="button" class="btn-chip" data-face-preset="1000">$1k</button>
+                <button type="button" class="btn-chip" data-face-preset="10000">$10k</button>
+                <button type="button" class="btn-chip" data-face-preset="25000">$25k</button>
+                <button type="button" class="btn-chip" data-face-preset="50000">$50k</button>
+                <button type="button" class="btn-chip" data-face-preset="100000">$100k</button>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <div class="field">
+                <input id="browse-face-slider" type="range" min="100" max="100000" step="100" value="10000" aria-label="Browse face value slider ($100 to $100,000)">
+              </div>
+              <span class="field-hint">Click any row below to inspect its verified rollover receipt</span>
+            </div>
+          </div>
+
+          <div class="card browse-table-card">
+            <div class="browse-table-wrap">
+              <table class="browse-table" aria-label="Verified US Treasury bill rollovers">
+                <thead>
+                  <tr>
+                    <th>Settlement</th>
+                    <th>Term</th>
+                    <th>Old -&gt; New CUSIP</th>
+                    <th>Yield (APY)</th>
+                    <th>Cash Back</th>
+                    <th>Receipt</th>
+                  </tr>
+                </thead>
+                <tbody id="browse-table-body"></tbody>
+              </table>
+            </div>
+            <div id="browse-empty" class="empty-state" hidden>No verified rollovers match this filter.</div>
+            <div id="browse-pagination" class="browse-pagination" hidden>
+              <span id="browse-page-status" class="count-badge"></span>
+              <div class="browse-pagination-actions">
+                <button type="button" id="browse-more-btn" class="btn btn-quiet btn-sm">Show more</button>
+                <button type="button" id="browse-all-btn" class="btn btn-quiet btn-sm">Show all</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mode 2: Full-Year Auto-Roll Chain & 1099-INT Box 3 Reconciler -->
+        <section id="chain-panel-wrap" role="tabpanel" aria-labelledby="tab-chain" hidden>
+          <div class="card chain-controls no-print">
+            <form id="chain-form" novalidate>
+              <div class="chain-controls-grid">
+                <div class="field">
+                  <label for="chain-term-select">Bill Term</label>
+                  <select id="chain-term-select" name="term">
+                    <option value="4">4-Week</option>
+                    <option value="6">6-Week</option>
+                    <option value="8">8-Week</option>
+                    <option value="13" selected>13-Week</option>
+                    <option value="17">17-Week</option>
+                    <option value="26">26-Week</option>
+                    <option value="52">52-Week</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="chain-year-select">Tax Year / Scope</label>
+                  <select id="chain-year-select" name="year">
+                    <option value="2026" selected>2026 Tax Year (1099-INT)</option>
+                    <option value="all">Full Snapshot History</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="chain-start-select">First Purchase Issue Date</label>
+                  <select id="chain-start-select" name="start"></select>
+                </div>
+
+                <div class="field">
+                  <label for="chain-face-input">Face Value (USD)</label>
+                  <input id="chain-face-input" name="chainFace" type="text" autocomplete="off" spellcheck="false" value="10000" required>
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <div class="field">
+                  <input id="chain-face-slider" type="range" min="100" max="100000" step="100" value="10000" aria-label="Chain face value slider ($100 to $100,000)">
+                </div>
+                <div class="preset-row" aria-label="Quick chain face values">
+                  <button type="button" class="btn-chip" data-face-preset="1000">$1k</button>
+                  <button type="button" class="btn-chip" data-face-preset="10000">$10k</button>
+                  <button type="button" class="btn-chip" data-face-preset="25000">$25k</button>
+                  <button type="button" class="btn-chip" data-face-preset="50000">$50k</button>
+                  <button type="button" class="btn-chip" data-face-preset="100000">$100k</button>
+                  <button type="submit" id="chain-compute-btn" class="btn btn-primary btn-sm">Reconcile</button>
+                </div>
+              </div>
+
+              <details id="chain-custom-price-details" class="custom-price-details">
+                <summary>Secondary-market / custom first purchase price (optional)</summary>
+                <div class="custom-price-body">
+                  <div class="field">
+                    <label for="chain-custom-price-input">First Lot Price / $100</label>
+                    <input id="chain-custom-price-input" name="chainCustomPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 99.125000">
+                  </div>
+                  <button type="button" id="chain-custom-price-clear" class="btn btn-quiet btn-sm">Use Official Price</button>
+                  <p class="custom-price-note">Optional price per $100 face strictly below 100 for the initial lot. Subsequent auto-rolls use official Treasury auction prices.</p>
+                </div>
+              </details>
+            </form>
+          </div>
+
+          <section id="chain-refusal-panel" class="refusal-card" role="alert" aria-live="polite" hidden></section>
+          <section id="chain-panel" class="card chain-card" aria-live="polite" hidden></section>
+        </section>
+
+        <!-- Mode 3: Direct CUSIP Lookup (100% Backward Compatible) -->
+        <section id="lookup-panel" class="card controls-card no-print" role="tabpanel" aria-labelledby="tab-lookup" hidden>
+          <form id="roll-form" novalidate>
+            <div class="controls-grid">
+              <div class="field">
+                <label for="cusip-input">Maturing Bill CUSIP</label>
+                <input id="cusip-input" name="cusip" type="text" maxlength="9" autocomplete="off" spellcheck="false" placeholder="912797TC1" required>
+                <span class="field-hint">9 uppercase chars with mod-10 check digit</span>
+              </div>
+
+              <div class="field">
+                <label for="issue-input">Purchase Issue Date</label>
+                <input id="issue-input" name="issue" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="YYYY-MM-DD">
+                <span class="field-hint">Required for reopened CUSIPs</span>
+              </div>
+
+              <div class="field">
+                <label for="face-input">Face Value (USD)</label>
+                <input id="face-input" name="face" type="text" autocomplete="off" spellcheck="false" value="10000" required>
+                <span class="field-hint">Positive multiples of $100 only</span>
+              </div>
+
+              <div>
+                <button type="submit" id="compute-btn" class="btn btn-primary">Calculate</button>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <div class="field">
+                <input id="face-slider" type="range" min="100" max="100000" step="100" value="10000" aria-label="Face value slider ($100 to $100,000)">
+              </div>
+              <div class="preset-row" aria-label="Quick face values">
+                <button type="button" class="btn-chip" data-face-preset="1000">$1k</button>
+                <button type="button" class="btn-chip" data-face-preset="10000">$10k</button>
+                <button type="button" class="btn-chip" data-face-preset="25000">$25k</button>
+                <button type="button" class="btn-chip" data-face-preset="50000">$50k</button>
+                <button type="button" class="btn-chip" data-face-preset="100000">$100k</button>
+              </div>
+            </div>
+
+            <details id="custom-price-details" class="custom-price-details">
+              <summary>Secondary-market / custom purchase price (optional)</summary>
+              <div class="custom-price-body">
+                <div class="field">
+                  <label for="custom-price-input">Purchase Price / $100</label>
+                  <input id="custom-price-input" name="customPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 98.125000">
+                </div>
+                <button type="button" id="custom-price-clear" class="btn btn-quiet btn-sm">Use Official Price</button>
+                <p class="custom-price-note">Enter your secondary-market fill price per $100 face (strictly below 100). Receipt will display an unverified custom price badge alongside the official auction price.</p>
+              </div>
+            </details>
+
+            <div class="example-chips" aria-label="Verified examples">
+              <span class="example-label">Examples</span>
+              <button type="button" class="btn-chip" data-example-cusip="912797TC1" data-example-issue="2026-06-25" data-example-face="10000">26-Week (Dec 24)</button>
+              <button type="button" class="btn-chip" data-example-cusip="912797TC1" data-example-issue="2025-12-26" data-example-face="10000">52-Week (Dec 24)</button>
+              <button type="button" class="btn-chip" data-example-cusip="912797SU2" data-example-issue="2026-05-28" data-example-face="10000">Holiday Settlement</button>
+              <button type="button" class="btn-chip" data-example-cusip="912797TC1" data-example-issue="" data-example-face="10000">Reopening Picker</button>
+              <button type="button" id="pending-demo-btn" class="btn-chip" data-example-cusip="912797VJ3" data-example-issue="2026-07-02" data-example-face="10000">Pending Auction</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="refusal-panel" class="refusal-card" role="alert" aria-live="polite" hidden></section>
+        <section id="receipt-panel" class="card receipt-card" aria-live="polite" hidden></section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="bills-shell">
+      All calculations run locally in your browser using exact BigInt fixed-decimal arithmetic against a SHA-256 verified US Treasury auction snapshot. Zero external runtime requests. Not tax advice.
+    </div>
+  </footer>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
